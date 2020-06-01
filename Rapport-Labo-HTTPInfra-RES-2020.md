@@ -21,3 +21,13 @@ Pour la quatrième étape, comme dans les webcasts, nous ajoutons des scripts da
 Le contenu du tableau Json est maintenant pseudo-randomisé afin d'afficher des facts sur des animaux ne venant pas que de l'océan!
 
 ### Step 5: Dynamic reverse proxy configuration
+Le code de cette étape est disponible dans la branche ```fb-dynamic-configuration```
+Pour la cinquième étape, nous suivons à nouveau les webcasts et modifions notre image Docker de reverse proxy. Nous copions maintenant un nouveau fichier nommé ´´´apache2-foreground´´´. Ce script a passablement changé depuis la création des webcasts, cependant il suffit de le copier depuis le github de l'image docker php et de la modifiée de la même manière que dans les webcasts.
+Nous y affichons donc les IP de l'app statique et de la dynamique, et nous exécutons la commande php sur un nouveau fichier nommé ´´´config-templates.php´´´, que nous copierons aussi depuis le dossier ´´´templates´´´ dans ´´´/var/apache2/templates´´´, et redirigeons le résultat d'exécution du script PHP dans le fichier situé sous ´´´/etc/apache2/sites-available/001-reverse-proxy.conf´´´, qui n'est autre que le fichier de configuration du VirtualHost de notre reverse proxy. Ce script génère le même contenu que à l'étape précédente, à la différence qu'il récupère les variables d'environnement nommées ´´´DYNAMIC_APP´´´ et ´´´STATIC_APP´´´ qui doivent contenir les addresses IP des containeurs Docker respectifs. Ces variables d'environnement doivent être déclarées lors de l'exécution du container docker du reverse proxy sous la forme suivante: ´´´172.17.0.x´´´. 
+
+### Step 6: Load balancing - multiple server nodes
+Le code de cette étape est disponible dans la branche ´´´fb-load-balancer´´´.\
+Pour cette étape, nous modifions notre Dockerfile de l'image du reverse proxy. Nous étendons la commande ´´´RUN a2enmod´´´ pour activer 2 nouveaux modules: ´´´proxy_balancer´´´ ainsi que ´´´lbmethod_byrequests´´´. Le premier permet de créer différents groupes de Proxy entre lesquels le traffic sera réparti pour un même chemin, et le deuxième nous permet de choisir comment équilibrer la charge: nous utilisons ´´´byrequests´´´, qui réparti la charge selon un ´´´round-robin´´´ pour chaque requête.\
+Nous ajoutons donc du code PHP récupérant les IP de deux serveurs dynamiques et deux serveurs statiques pour prouver que le load balancing fonctionne, mais il serait possible (en rajoutant des variables d'environnement et des ´´´BalanceMember´´´ d'avoir plus que deux nodes pour chaque serveur.
+
+### Step 7: 
