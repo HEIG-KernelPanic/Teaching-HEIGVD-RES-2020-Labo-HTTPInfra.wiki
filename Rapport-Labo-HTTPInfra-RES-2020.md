@@ -16,3 +16,8 @@ Le code de cette étape est disponible dans la branche ```fb-apache-reverse-prox
 Pour la troisième étape, nous rajoutons une nouvelle image docker à notre repo. Celle-ci est basée sur ```php:7.2-apache```. Comme dans les webcasts, nous copions le contenu de ```conf/```dans ```/etc/apache2```, qui contient le dossier ```sites-available/``` dans lequel se trouvent les fichiers de configuration de nos sites. L'alias DNS défini comme nom de serveur est ```demo.res.ch```. Le chemin pour accéder au contenu dynamique est ```/api/animals/``` qui mène au serveur dont l'adresse IP doit être ```172.17.0.3```, sur le port ```3000```. Le chemin pour accéder au contenu statique est ```/```qui mène au serveur dont l'adresse IP doit être ```172.17.0.2```, sur le port ```80```.
 
 ### Step 4: AJAX requests with JQuery
+Le code de cette étape est disponible dans la branche ```fb-ajax-jquery```\
+Pour la quatrième étape, comme dans les webcasts, nous ajoutons des scripts dans le code HTML, un pour importer ```jquery``` (nous utilisons la version 3.5.1), ainsi qu'un autre qui exécutera nos requêtes AJAX et updatera le DOM. Une balise ```<p>``` a été ajoutée sous le titre de la page statique avec un ```id="animals"``` pour pouvoir facilement changer son contenu depuis le script javascript. Celui-ci prend simplement la première entrée du tableau Json reçu du serveur dynamique et l'affiche sous le titre.\
+Le contenu du tableau Json est maintenant pseudo-randomisé afin d'afficher des facts sur des animaux ne venant pas que de l'océan!
+
+### Step 5: Dynamic reverse proxy configuration
