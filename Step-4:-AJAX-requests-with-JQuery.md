@@ -8,4 +8,5 @@
 - Access ```demo.res.ch:8080``` and show the content is dynamically updated
 - Use Developement tools to prove that AJAX requests are sent by the browser and you can show the content of th responses.
     - Console tab -> Enable ```Journaux``` and ```XHR```. XHR requests will show they use ajax and the journal will show the   answer.
-- The reason this would not work without a reverse proxy is because of the ```Same-Origin Policy (SOP)```. Under the policy, a web browser permits scripts contained in a first web page to access data in a second web page, but only if both web pages have the same origin. (from Wikipedia)
+- The reason this would not work without a reverse proxy is because of the ```Same-Origin Policy (SOP)```.\
+```Under the policy, a web browser permits scripts contained in a first web page to access data in a second web page, but only if both web pages have the same origin.``` (from Wikipedia)
