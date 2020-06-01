@@ -30,4 +30,7 @@ Le code de cette étape est disponible dans la branche ´´´fb-load-balancer´�
 Pour cette étape, nous modifions notre Dockerfile de l'image du reverse proxy. Nous étendons la commande ´´´RUN a2enmod´´´ pour activer 2 nouveaux modules: ´´´proxy_balancer´´´ ainsi que ´´´lbmethod_byrequests´´´. Le premier permet de créer différents groupes de Proxy entre lesquels le traffic sera réparti pour un même chemin, et le deuxième nous permet de choisir comment équilibrer la charge: nous utilisons ´´´byrequests´´´, qui réparti la charge selon un ´´´round-robin´´´ pour chaque requête.\
 Nous ajoutons donc du code PHP récupérant les IP de deux serveurs dynamiques et deux serveurs statiques pour prouver que le load balancing fonctionne, mais il serait possible (en rajoutant des variables d'environnement et des ´´´BalanceMember´´´ d'avoir plus que deux nodes pour chaque serveur.
 
-### Step 7: 
+### Step 7: Load balancing round robin vs sticky sessions
+Le code de cette étape ests disponible dans la branche ´´´fb-sticky-sessions´´´
+Pour cette étape (la dernière que nous avons effectuée), nous modifions à nouveau le Dockerfile de l'image du reverse proxy. Nous ajoutons un nouveau module à la commande ´´´RUN a2enmod´´´´: le module ´´´headers´´´ nous permettant de modifier les headers de nos requêtes. Nous utiliserons ceci pour placer un cookie avec l'id de la node avec laquelle la session actuelle doit interagir. Pour cela, nous avons nommé nos routes et changé le ´´´ProxySet´´´ de ´´´lbmethod=byrequests´´´ (round-robin) à ´´´stickysession=ROUTEID´´´, pour le serveur statique. Le server dynamique reste, comme demandé, en round-robin.\
+Cette technique vient tout droit de la page de documentation Apache ´´´https://httpd.apache.org/docs/2.4/mod/mod_proxy_balancer.html´´´
