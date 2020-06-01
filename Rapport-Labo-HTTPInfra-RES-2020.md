@@ -1,7 +1,7 @@
 # Labo HTTPInfra RES 2020
 ## Auteurs: Matthieu Burguburu & Clarisse Fleurimont
-### Intro
-Les webcasts proposés pour ce labo ont été suivis le plus possible, simplement en utilisant quand applicable des images, scripts etc... mis à jour.
+### Introduction
+Les webcasts proposés pour ce labo ont été suivis de la manière la plus proche possible, simplement en mettant à jour les images, scripts etc... quand c'était possible.
 
 ### Step 1: Static HTTP server with apache httpd
 Le code de cette étape est disponible dans la branche ```fb-matt989253-apache-static.```\
